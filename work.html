@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      body {
+        background-color: rgba(211, 211, 211, 0.282);
+        display: flex;
+        justify-content: center;
+      }
+      input {
+        background-color: white;
+        border-radius: 7px;
+        padding: 0px 5%;
+        outline: none;
+      }
+      #input {
+        border: none;
+        height: 35px;
+        width: 65%;
+      }
+      #input-2 {
+        height: 35px;
+        border: 1px solid gray;
+        width: 61%;
+      }
+      button {
+        height: 35px;
+        cursor: pointer;
+        background-color: #dcdbdb89;
+        padding: 0px 3%;
+        border-radius: 7px;
+        border: none;
+      }
+      button:hover {
+        background-color: #c0c0c086;
+      }
+      div {
+        height: 170px;
+        width: 370px;
+        border-radius: 7px;
+        box-shadow: 0 0 40px lightgray, 0 0 80px lightgray, 0 0 120px lightgray;
+        overflow: hidden;
+      }
+      section {
+        display: flex;
+        justify-content: space-between;
+        height: 50%;
+        align-items: center;
+        background-color: #79b8ff;
+        padding: 0px 7%;
+      }
+      main {
+        height: 50%;
+        background-color: white;
+        display: flex;
+        align-items: center;
+        padding: 0px 7%;
+        justify-content: space-between;
+        color: #2962b8;
+      }
+      @media (max-width: 430px) {
+        div {
+          width: 300px;
+          height: 150px;
+        }
+        body {
+          align-items: center;
+          height: 40vh;
+        }
+        button {
+          font-size: 12px;
+        }
+        #input {
+          width: 61%;
+        }
+        #input-2 {
+          width: 56%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <section>
+        <input type="text" id="input" />
+        <button onclick="show()">Add Member</button>
+      </section>
+
+      <main>
+        <input type="number" id="input-2" />
+        <button onclick="result()">Delete Number</button>
+      </main>
+    </div>
+  </body>
+</html>
+
+<script>
+  let input = document.getElementById("input");
+  let arr = [];
+  function show() {
+    if (!input.value.trim()) {
+      alert("Please input a name");
+    } else {
+      arr.push(input.value.trim());
+      console.log(arr);
+    }
+  }
+
+  function result() {
+    let second = document.getElementById("input-2");
+    if (!second.value.trim()) {
+      alert("Input a number");
+    } else {
+      arr.splice(second.value.trim(), 1);
+      console.log(arr);
+    }
+  }
+</script>
