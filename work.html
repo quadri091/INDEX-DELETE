@@ -119,8 +119,12 @@
     let second = document.getElementById("input-2");
     if (!second.value.trim()) {
       alert("Input a number");
+    } else if (arr.length === 0) {
+      alert("Array is empty");
+    } else if (second.value.trim() >= arr.length) {
+      alert("Index number does not exist");
     } else {
-      arr.splice(second.value.trim(), 1);
+      arr.splice(+second.value.trim(), 1);
       console.log(arr);
     }
   }
